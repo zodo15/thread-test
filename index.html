@@ -3,41 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#E1D9CC">
+<meta name="theme-color" content="#E1DCD0">
 <title>Twenty-five years</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="couple.jpg">
+<link rel="preload" as="image" href="cloth.jpg">
+<link rel="preload" as="image" href="linen-bg.jpg">
 <style>
-  :root{--ground:#E1D9CC;--ink:#3B322B;--soft:#6B5B4D;
-        --cx:20.673%;--cy:31.410%;--cw:57.212%;--ch:34.135%}
+  :root{--ground:#E1DCD0;--ink:#3B322B;--soft:#6B5B4D;--rollh:34px}
   *{box-sizing:border-box}
   html,body{margin:0;background:var(--ground)}
   body{-webkit-font-smoothing:antialiased}
-  #stage{position:sticky;top:0;height:100vh;display:grid;place-items:center;padding:14px 0}
-  #frame{position:relative;width:min(100%,430px,calc((100vh - 28px)*0.6667));background:var(--ground)}
-  #art{display:block;width:100%;height:auto;aspect-ratio:832/1248}
-  #couple{position:absolute;left:var(--cx);top:var(--cy);width:var(--cw);height:var(--ch);
-          object-fit:cover;object-position:center;opacity:0;will-change:opacity}
-  #overlay{position:absolute;inset:0;width:100%;height:100%}
+  #stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--ground)}
+  #sheet{position:absolute;inset:0;max-width:560px;margin:0 auto;overflow:hidden}
+  #art{position:absolute;left:0;top:0;width:100%;height:100%}
+  #overlay{position:absolute;left:0;top:0;width:100%;height:100%}
   text{font-family:"Instrument Serif",Georgia,serif;fill:var(--ink)}
   .sans{font-family:"Archivo",system-ui,sans-serif}
   .serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400}
-  #spacer{height:110vh}
+  #cover{position:absolute;left:0;right:0;top:0;height:100%;background-color:var(--ground);
+         background-image:
+           linear-gradient(180deg,rgba(52,38,22,.34) 0px,rgba(52,38,22,.15) 34px,rgba(52,38,22,.05) 84px,rgba(52,38,22,0) 150px),
+           linear-gradient(90deg,rgba(116,98,74,.05) 0%,rgba(0,0,0,0) 18%,rgba(116,98,74,.04) 42%,rgba(0,0,0,0) 60%,rgba(116,98,74,.045) 86%,rgba(0,0,0,0) 100%),
+           url(linen-bg.jpg);
+         background-size:100% 100%,100% 100%,var(--bg,752px 1003px);
+         background-position:center top;
+         background-repeat:no-repeat;
+         transform:translate3d(0,150px,0);will-change:transform}
+  #cover::before{content:'';position:absolute;left:0;right:0;top:calc(-1 * var(--rollh));height:var(--rollh);
+    border-radius:7px 7px 0 0;
+    background:
+      repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 1px,rgba(122,104,78,.08) 1px 2px,rgba(0,0,0,0) 2px 4px),
+      repeating-linear-gradient(0deg,rgba(255,255,255,.12) 0 1px,rgba(122,104,78,.05) 1px 2px,rgba(0,0,0,0) 2px 4px),
+      linear-gradient(180deg,#F8F2E8 0%,#F3EBDE 12%,#EBE1D1 32%,#DFD3BE 55%,#CFC1A8 76%,#BFAF96 92%,#B4A48A 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(92,76,55,.42),
+               0 10px 16px -7px rgba(60,46,30,.30)}
+  #cover::after{content:'';position:absolute;left:0;right:0;top:calc(-1 * (var(--rollh) + 32px));height:32px;
+    background:linear-gradient(to top,rgba(60,46,30,.22),rgba(60,46,30,0))}
+  /* stitched link: words and a thread underline, no plate, full-width 44px tap target */
+  #go{position:absolute;left:0;right:0;display:block;text-align:center;text-decoration:none;
+      font-family:"Archivo",system-ui,sans-serif;color:var(--soft);
+      letter-spacing:.30px;line-height:1;height:44px;
+      -webkit-tap-highlight-color:transparent;opacity:0}
+  #go span{display:inline-block;position:relative;padding-bottom:5px}
+  #go span::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;
+      background:repeating-linear-gradient(90deg,currentColor 0 3px,rgba(0,0,0,0) 3px 6px);opacity:.7}
+  #spacer{height:100vh}
 </style>
 </head>
 <body>
-<div id="stage"><div id="frame">
-  <img id="art" src="art-plain.jpg" alt="">
-  <img id="couple" src="couple.jpg" alt="">
-  <svg id="overlay" viewBox="0 0 832 1248" role="img" aria-label="An embroidered invitation: twenty-five years">
+<div id="stage"><div id="sheet">
+  <img id="art" src="cloth.jpg" alt="">
+  <svg id="overlay" viewBox="0 0 768 1279" role="img" aria-label="An embroidered invitation: twenty-five years">
     <g id="type"></g>
   </svg>
+  <a id="go" href="https://maps.app.goo.gl/d38Kr8CvKjEUu6Sf9" target="_blank" rel="noopener"><span>Get directions</span></a>
+  <div id="cover"></div>
 </div></div>
 <div id="spacer"></div>
 <script>
-const TY=0;                     /* whole type block nudge, in art units */
+const AW=768, AH=1279, CX=457;
+const TY=0;
 const typeG=document.getElementById('type');
 function txt(x,y,str,size,o={}){
   const t=document.createElementNS('http://www.w3.org/2000/svg','text');
@@ -50,27 +77,44 @@ function txt(x,y,str,size,o={}){
   t.textContent=str;typeG.appendChild(t);
   return t;
 }
-txt(416,958,'TWENTY-FIFTH ANNIVERSARY',13.6,{cls:'sans',ls:'4.05',fill:'var(--soft)'});
-txt(416,1001,'THURSDAY 24 DECEMBER · 8:30 PM',26.5,{cls:'sans',ls:'2.4',weight:'400',fill:'var(--ink)'});
-txt(416,1040,'Papillon Veg Dining',23.5,{cls:'serif',fill:'var(--ink)'});
-txt(416,1071,'Kandivali Recreational Club, Shantilal Modi Road, Kandivali West, Mumbai 400067',12.8,{cls:'sans',ls:'0.05',fill:'var(--soft)'});
-txt(416,1108,'Family only · about twenty-five of us',16.2,{cls:'sans',fill:'var(--soft)'});
+txt(CX,1096,'TWENTY-FIFTH ANNIVERSARY',12.6,{cls:'sans',ls:'3.74',fill:'var(--soft)'});
+txt(CX,1119,'THURSDAY 24 DECEMBER · 8:30 PM',23.5,{cls:'sans',ls:'2.1',weight:'400',fill:'var(--ink)'});
+txt(CX,1141,'Papillon Veg Dining',20.5,{cls:'serif',fill:'var(--ink)'});
+txt(CX,1160,'Kandivali Recreational Club, Shantilal Modi Road, Kandivali West, Mumbai 400067',11.2,{cls:'sans',ls:'0.05',fill:'var(--soft)'});
+txt(CX,1179,'Family only · about twenty-five of us',13.2,{cls:'sans',fill:'var(--soft)'});
+txt(CX,1197,'DRESS CODE · BLACK, WESTERN',11.2,{cls:'sans',ls:'0.30',fill:'var(--soft)'});
+
 const clamp=(v,a,b)=>v<a?a:v>b?b:v;
-const couple=document.getElementById('couple');
+const art=document.getElementById('art'), overlay=document.getElementById('overlay'), cover=document.getElementById('cover'), go=document.getElementById('go');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ROLL=34, START=0.18;
+let R0=0;
+function fit(){
+  const W=document.getElementById('sheet').clientWidth, H=innerHeight;
+  const s=Math.max(W/AW, H/AH);
+  const w=AW*s, h=AH*s, left=W/2-CX*s, top=(H-h)/2;
+  const box='position:absolute;left:'+left.toFixed(2)+'px;top:'+top.toFixed(2)+'px;width:'+w.toFixed(2)+'px;height:'+h.toFixed(2)+'px';
+  art.style.cssText=box; overlay.style.cssText=box;
+  cover.style.setProperty('--bg',(1248*s).toFixed(1)+'px '+(1664*s).toFixed(1)+'px');
+  R0=Math.round(H*START);
+  const fpx=11.2*s, B=1221*s;
+  go.style.fontSize=fpx.toFixed(2)+'px';
+  go.style.top=Math.min(B-0.8*fpx,H-44).toFixed(2)+'px';
+  window.__geo={s:s,left:left,w:w,W:W,H:H};
+}
 function paint(){
-  if(reduce){couple.style.opacity=1;return}
   const vh=innerHeight;
+  go.style.opacity=1;
+  if(reduce){cover.style.transform='translate3d(0,'+(vh+ROLL)+'px,0)';return}
   const maxY=Math.max(1,document.documentElement.scrollHeight-vh);
   const p=clamp(scrollY/maxY,0,1);
-  const t=clamp(p/0.95,0,1);
-  const e=t*t*(3-2*t);
-  couple.style.opacity=e.toFixed(4);
+  const R=R0+p*(vh-R0);
+  cover.style.transform='translate3d(0,'+(R+ROLL).toFixed(1)+'px,0)';
 }
 let raf=0;
 addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{paint();raf=0})},{passive:true});
-addEventListener('resize',()=>paint(),{passive:true});
-paint();
+addEventListener('resize',()=>{fit();paint()},{passive:true});
+fit();paint();
 </script>
 </body>
 </html>
