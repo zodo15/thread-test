@@ -31,7 +31,7 @@
         color:var(--ink);margin-bottom:calc(16px*var(--k));letter-spacing:.005em}
   #foot .occ{font-family:"Instrument Serif",Georgia,serif;font-size:calc(15px*var(--k));letter-spacing:.22em;color:#453B31;font-weight:400;text-indent:.22em;
         margin-bottom:calc(12px*var(--k))}
-  #foot .date{font-size:calc(24px*var(--k));letter-spacing:-.01em;color:var(--ink);font-weight:500;
+  #foot .date{font-size:calc(24px*var(--k));letter-spacing:-.01em;color:var(--ink);font-weight:400;
         font-stretch:88%;margin-bottom:calc(20px*var(--k));text-indent:-.01em;white-space:nowrap}
   #foot .venue{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:calc(22px*var(--k));
         color:var(--ink);line-height:1.1;margin-bottom:calc(12px*var(--k))}
@@ -80,7 +80,7 @@
         color:var(--ink);margin-bottom:calc(16px*var(--k));letter-spacing:.005em}
   #foot .occ{font-family:"Instrument Serif",Georgia,serif;font-size:calc(15px*var(--k));letter-spacing:.22em;color:#453B31;font-weight:400;text-indent:.22em;
         margin-bottom:calc(12px*var(--k))}
-  #foot .date{font-size:calc(24px*var(--k));letter-spacing:-.01em;color:var(--ink);font-weight:500;
+  #foot .date{font-size:calc(24px*var(--k));letter-spacing:-.01em;color:var(--ink);font-weight:400;
         font-stretch:88%;margin-bottom:calc(20px*var(--k));text-indent:-.01em;white-space:nowrap}
   #foot .venue{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:calc(22px*var(--k));
         color:var(--ink);line-height:1.1;margin-bottom:calc(12px*var(--k))}
@@ -222,7 +222,7 @@ function paint(){
   const p=clamp(scrollY/D,0,1);
   const c=ease(seg(p,0,0.40));
   cover.style.transform='translate3d(0,'+(foldStart+c*(foldEnd-foldStart)).toFixed(1)+'px,0)';
-  const panp=ease(seg(p,0.24,0.80));
+  const panp=ease(seg(p,0.20,0.78));
   card.style.transform='translate3d(0,'+(-panp*pan).toFixed(1)+'px,0)';
   const sp=seg(p,0.34,0.78);
   if(sp>0&&sp<1){
@@ -230,7 +230,7 @@ function paint(){
     sweep.style.transform='translate3d('+(sp*260).toFixed(1)+'%,0,0)';
   } else { sweep.style.opacity='0'; }
   for(let i=0;i<lines.length;i++){
-    const t=ease(seg(p,0.34+i*0.05,0.34+i*0.05+0.12));
+    const t=ease(seg(p,0.29+i*0.05,0.29+i*0.05+0.12));
     lines[i].style.opacity=t.toFixed(3);
     lines[i].style.transform='translate3d(0,'+((1-t)*12).toFixed(2)+'px,0)';
   }
