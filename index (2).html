@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#E1DCD0">
+<title>Twenty-five years</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wdth,wght@62..125,300..500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="cloth.jpg">
+<link rel="preload" as="image" href="linen-bg2.jpg">
+<style>
+  :root{--ground:#E1DCD0;--ink:#3B322B;--soft:#6B5B4D;--k:1;--rollh:44px}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--ground)}
+  body{-webkit-font-smoothing:antialiased}
+  #stage{position:fixed;inset:0;overflow:hidden;background:var(--ground) url(linen-bg2.jpg);background-size:634px 845px}
+  #art{position:absolute;left:0;top:0;display:block;width:100%;height:auto;will-change:opacity,transform;
+       -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 34px,#000 calc(100% - 120px),transparent 100%),
+                          linear-gradient(90deg,transparent 0,#000 40px,#000 calc(100% - 40px),transparent 100%);
+       -webkit-mask-composite:source-in;
+       mask-image:linear-gradient(180deg,transparent 0,#000 34px,#000 calc(100% - 120px),transparent 100%),
+                  linear-gradient(90deg,transparent 0,#000 40px,#000 calc(100% - 40px),transparent 100%);
+       mask-composite:intersect}
+  #flow{position:absolute;left:0;top:0;width:100%;will-change:transform}
+  .beat{height:82svh;display:flex;align-items:center;justify-content:center;padding:0 15%;position:relative}
+  .beat p{max-width:100%;font-family:"Instrument Serif",Georgia,serif;font-size:calc(22px*var(--k));line-height:1.55;
+    color:var(--ink);text-align:center;margin:0;opacity:0;will-change:opacity,transform}
+  .beat .drift{position:absolute;pointer-events:none;will-change:transform}
+  #foot{position:relative;text-align:center;font-family:"Archivo",system-ui,sans-serif;color:var(--soft);
+        padding:calc(20svh) 0 calc(96px*var(--k));opacity:0;padding-left:calc(18px*var(--k));padding-right:calc(18px*var(--k))}
+  #foot .names{font-family:"Instrument Serif",Georgia,serif;font-size:calc(37px*var(--k));line-height:1.12;
+        color:var(--ink);margin-bottom:calc(10px*var(--k));letter-spacing:.005em}
+  #foot .occ{font-family:"Instrument Serif",Georgia,serif;font-size:calc(20px*var(--k));letter-spacing:.16em;color:#453B31;
+        font-weight:400;text-indent:.16em;margin-bottom:calc(10px*var(--k));line-height:1.3}
+  #foot .invite{font-size:calc(16px*var(--k));font-weight:300;line-height:1.45;margin-bottom:calc(22px*var(--k))}
+  #foot .date{font-size:calc(23px*var(--k));letter-spacing:-.01em;color:var(--ink);font-weight:400;
+        font-stretch:88%;margin-bottom:calc(26px*var(--k));text-indent:-.01em;white-space:nowrap}
+  #foot .venue{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:calc(25px*var(--k));
+        color:var(--ink);line-height:1.1;margin-bottom:calc(12px*var(--k))}
+  #foot .addr{font-size:calc(15px*var(--k));font-weight:300;line-height:1.35}
+  #foot .addr:last-of-type{margin-bottom:calc(16px*var(--k))}
+  #foot .fam{font-size:calc(15px*var(--k));margin-bottom:calc(12px*var(--k))}
+  #foot .dress{font-size:calc(14px*var(--k));letter-spacing:.02em;text-indent:.02em}
+  #go{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:calc(6px*var(--k));
+      text-decoration:none;color:var(--soft);font-size:calc(15px*var(--k));letter-spacing:.01em;
+      -webkit-tap-highlight-color:transparent}
+  #go span{position:relative;display:inline-block;padding-bottom:6px;text-indent:.01em}
+  #go .rule{position:absolute;left:-10px;right:-10px;bottom:0;height:1px;background:currentColor;opacity:.85;
+      transform:scaleX(0);transform-origin:left center;will-change:transform}
+  #snd{position:absolute;top:0;right:0;width:44px;height:44px;display:flex;align-items:center;justify-content:center;
+       padding:0;border:0;background:none;color:var(--soft);opacity:0;cursor:pointer;z-index:6;
+       -webkit-tap-highlight-color:transparent;transition:opacity .6s ease .3s}
+  #snd svg{width:19px;height:19px;display:block}
+  #snd .slash{display:none}
+  #snd.off .wave{display:none}
+  #snd.off .slash{display:block}
+  #cover{position:absolute;left:0;right:0;top:71%;bottom:0;z-index:5;
+         background:var(--ground) url(linen-bg2.jpg);background-size:var(--bg,634px 845px);background-position:center top;
+         transform:translate3d(0,0,0);will-change:transform}
+  #cover::after{content:'';position:absolute;left:0;right:0;bottom:0;height:76px;pointer-events:none;
+    background:linear-gradient(to bottom,rgba(58,42,24,0) 0%,rgba(58,42,24,.05) 60%,rgba(58,42,24,.09) 100%)}
+  #cover::before{content:'';position:absolute;left:0;right:0;top:-26px;height:26px;
+    background:linear-gradient(to top,rgba(58,42,24,.30) 0%,rgba(58,42,24,.13) 45%,rgba(58,42,24,.03) 78%,rgba(58,42,24,0) 100%)}
+  #roll{position:absolute;left:0;right:0;top:calc(-1 * var(--rollh));height:var(--rollh);
+    border-radius:7px 7px 0 0;
+    background:
+      linear-gradient(90deg,rgba(56,40,24,.30) 0%,rgba(56,40,24,0) 7%,rgba(56,40,24,0) 93%,rgba(56,40,24,.30) 100%),
+      linear-gradient(180deg,#FFFDF6 0%,#F8F0DE 5%,#EFE2C9 14%,#E1D1B2 27%,#D0BB97 42%,#BCA37E 57%,#A58D6A 71%,#8D7457 84%,#7A6349 93%,#6E583F 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 -18px 24px -12px rgba(48,32,16,.5),0 14px 22px -12px rgba(48,32,16,.55)}
+  #roll .cap{position:absolute;top:1px;width:13px;height:calc(var(--rollh) - 2px);border-radius:50%;
+    background:radial-gradient(ellipse at 42% 42%,#F3E8D2 0%,#E2D2B4 34%,#C6B291 62%,#A08A69 88%,#8C775C 100%);
+    box-shadow:inset -1px 0 2px rgba(70,50,30,.35)}
+  #roll .cap.l{left:-4px}
+  #roll .cap.r{right:-4px;background:radial-gradient(ellipse at 58% 42%,#F3E8D2 0%,#E2D2B4 34%,#C6B291 62%,#A08A69 88%,#8C775C 100%)}
+
+  #cover .wind{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;
+    background:
+      linear-gradient(180deg,rgba(48,32,16,.20) 0px,rgba(48,32,16,.07) 10px,rgba(48,32,16,0) 34px),
+      repeating-linear-gradient(180deg,rgba(70,54,36,.085) 0 1px,rgba(255,255,255,.22) 1px 3px,rgba(0,0,0,0) 3px 8px)}
+  #sweep{position:absolute;left:-60%;top:0;width:60%;height:100%;pointer-events:none;opacity:0;z-index:4;
+      background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,252,242,.5) 45%,rgba(255,255,255,0) 100%);
+      will-change:transform,opacity}
+  @media (prefers-reduced-motion: reduce){.beat p,#foot,#foot div,#go{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <img id="art" src="cloth.jpg" alt="">
+  <div id="flow">
+    <div id="beats">
+      <!-- SLOT 1: PLACEHOLDER COPY. Replace the <p> text with Claude's line. -->
+      <div class="beat" data-slot="1"><p>Placeholder line, first beat.</p></div>
+      <!-- SLOT 2: PLACEHOLDER COPY. Replace the <p> text with Claude's line. -->
+      <div class="beat" data-slot="2"><p>Placeholder line, second beat.</p></div>
+      <!-- SLOT 3: PLACEHOLDER COPY. Replace the <p> text with Claude's line. -->
+      <div class="beat" data-slot="3"><p>Placeholder line, third beat.</p></div>
+    </div>
+    <div id="foot">
+      <div class="names">Mamta &amp; Lokesh Parekh</div>
+      <div class="occ">TWENTY-FIFTH ANNIVERSARY</div>
+      <div class="invite">Please join us to celebrate twenty-five years.</div>
+      <div class="date">THURSDAY 24 DECEMBER · 8:30 PM</div>
+      <div class="venue">Papillon Veg Dining</div>
+      <div class="addr">Kandivali Recreational Club</div>
+      <div class="addr">Shantilal Modi Road, Kandivali West, Mumbai 400067</div>
+      <div class="fam">Family only · about twenty-five of us</div>
+      <div class="dress">DRESS CODE · BLACK, WESTERN</div>
+      <a id="go" href="https://maps.app.goo.gl/d38Kr8CvKjEUu6Sf9" target="_blank" rel="noopener"><span>Get directions<i class="rule"></i></span></a>
+    </div>
+  </div>
+  <button id="snd" aria-label="Mute the music" aria-pressed="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2.4 2">
+      <path d="M3.5 9.6h3.1L11.4 5.7v12.6L6.6 14.4H3.5z"/>
+      <path class="wave" d="M14.8 9.4a4 4 0 0 1 0 5.2M17.2 7.2a7.4 7.4 0 0 1 0 9.6"/>
+      <path class="slash" d="M15.2 9.6l5.2 4.8M20.4 9.6l-5.2 4.8"/>
+    </svg>
+  </button>
+  <div id="sweep"></div>
+  <div id="cover"><div class="wind"></div><div id="roll"><i class="cap l"></i><i class="cap r"></i></div></div>
+</div>
+<div id="spacer"></div>
+<script>
+const AW=768, AH=1279, MAXW=560;
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const ease=t=>t*t*(3-2*t);
+const seg=(p,a,b)=>clamp((p-a)/(b-a),0,1);
+const art=document.getElementById('art'), flow=document.getElementById('flow'), cover=document.getElementById('cover'),
+      foot=document.getElementById('foot'), spacer=document.getElementById('spacer'), sweep=document.getElementById('sweep'),
+      beatsEl=document.getElementById('beats');
+const lines=[...foot.querySelectorAll('div,a')], rule=foot.querySelector('.rule');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const beatPs=[...beatsEl.querySelectorAll('p')];
+/* embroidery: a sprig in each lower corner of the closing block, petals drifting through the beats */
+const drift=[];
+(function embroidery(){
+  const K=()=>Math.max(1,Math.min(MAXW,document.documentElement.clientWidth)/390);
+  beatsEl.querySelectorAll('.beat').forEach((b,i)=>{
+    for(let j=0;j<2;j++){
+      const a=document.createElement('img');
+      a.src=((i+j)%2? 'scatA.png':'scatB.png'); a.className='drift';
+      const left=(j===0? -9 : 54)+((i%2)*7);
+      const top=(j===0? 7 : 71)+((i%3)*6);
+      a.style.cssText='position:absolute;left:'+left+'%;top:'+top+'%;width:'+(166*K())+'px;opacity:'+(j? .62:.8);
+      b.appendChild(a);
+      drift.push({el:a,sp:0.06+i*0.05+j*0.04});
+    }
+  });
+  const f=document.createElement('img'); f.src='sprigL.png';
+  f.style.cssText='position:absolute;left:-6px;bottom:-6px;width:'+(96*K())+'px;z-index:0';
+  foot.appendChild(f);
+  const g=document.createElement('img'); g.src='sprigR.png';
+  g.style.cssText='position:absolute;right:-6px;bottom:-6px;width:'+(96*K())+'px;z-index:0';
+  foot.appendChild(g);
+})();
+let cardH=0,V=1,D=1,coverEnd=0,pan=0,panStart=0;
+function fit(){
+  V=innerHeight; const vw=document.documentElement.clientWidth;
+  const W=Math.min(MAXW,vw), k=Math.max(1,W/390);
+  const off=((vw-W)/2).toFixed(2)+'px';
+  art.style.width=W+'px'; art.style.left=off;
+  flow.style.width=W+'px'; flow.style.left=off;
+  document.documentElement.style.setProperty('--k',k.toFixed(3));
+  cover.style.setProperty('--bg',(1248*W/AW).toFixed(1)+'px '+(1664*W/AW).toFixed(1)+'px');
+  const artH=art.getBoundingClientRect().height;
+  flow.style.paddingTop=artH.toFixed(1)+'px';
+  cardH=flow.getBoundingClientRect().height;
+  pan=Math.max(0,cardH-V);
+  coverEnd=Math.round(V*0.92);
+  panStart=coverEnd*0.62;
+  D=Math.max(coverEnd+90, panStart+pan+V);
+  spacer.style.height=D.toFixed(1)+'px';
+  window.__geo={W:W,cardH:cardH,V:V,pan:pan,D:D,coverEnd:coverEnd};
+  paint();
+}
+function paint(){
+  foot.style.opacity=1;
+  document.getElementById('snd').style.opacity=.85;
+  if(reduce){
+    flow.style.transform='translate3d(0,'+(-pan)+'px,0)'; art.style.opacity='0';
+    cover.style.transform='translate3d(0,'+(V+60)+'px,0)';
+    sweep.style.opacity='0';
+    lines.forEach(e=>{e.style.opacity='1';e.style.transform='none'});
+    beatPs.forEach(e=>{e.style.opacity='1';e.style.transform='none'});
+    if(rule)rule.style.transform='scaleX(1)';
+    return;
+  }
+  const y=scrollY;
+  const c=ease(seg(y,0,coverEnd));
+  cover.style.transform='translate3d(0,'+(c*(V+80)).toFixed(1)+'px,0)';
+  const panY=clamp(y-panStart,0,pan);
+  flow.style.transform='translate3d(0,'+(-panY).toFixed(1)+'px,0)';
+  art.style.opacity=(1-ease(seg(panY,120,300))).toFixed(3);
+  art.style.transform='translate3d(0,'+(-panY*0.09).toFixed(1)+'px,0)';
+  const sp=seg(y,coverEnd*0.9,coverEnd*0.9+pan*0.5);
+  if(sp>0&&sp<1){sweep.style.opacity=(Math.sin(sp*Math.PI)*0.32).toFixed(3);
+    sweep.style.transform='translate3d('+(sp*270).toFixed(1)+'%,0,0)';}
+  else sweep.style.opacity='0';
+  const mid=V*0.5;
+  beatPs.forEach(el=>{
+    const r=el.parentElement.getBoundingClientRect();
+    const d=Math.abs((r.top+r.height/2)-mid)/V;
+    const t=clamp(1-d*2.4,0,1);
+    el.style.opacity=t.toFixed(3);
+    el.style.transform='translate3d(0,'+((1-t)*14).toFixed(2)+'px,0)';
+  });
+  drift.forEach(o=>{
+    const r=o.el.parentElement.getBoundingClientRect();
+    o.el.style.transform='translate3d(0,'+((r.top-V*0.5)*o.sp).toFixed(1)+'px,0)';
+  });
+  const fr=foot.getBoundingClientRect();
+  const ft=ease(seg(fr.top,V*1.02,V*0.56));
+  lines.forEach((e,i)=>{const t=ease(seg(ft,i*0.07,i*0.07+0.38));
+    e.style.opacity=t.toFixed(3); e.style.transform='translate3d(0,'+((1-t)*12).toFixed(2)+'px,0)';});
+  if(rule){const r=ease(seg(ft,0.52,0.86));rule.style.transform='scaleX('+r.toFixed(3)+')';}
+}
+/* music */
+const au=new Audio('music.mp3'); au.loop=true; au.preload='auto'; au.volume=0;
+au.setAttribute('playsinline',''); au.setAttribute('aria-hidden','true'); document.body.appendChild(au); window.__au=au;
+const snd=document.getElementById('snd');
+let started=false, muted=(sessionStorage.getItem('muted')==='1'), fadeT=0;
+const TARGET=0.30;
+if(muted){snd.classList.add('off');snd.setAttribute('aria-pressed','true');snd.setAttribute('aria-label','Unmute the music')}
+function rampTo(v,ms){cancelAnimationFrame(fadeT);const v0=au.volume,t0=performance.now();
+  (function step(){const k=Math.min(1,(performance.now()-t0)/ms);au.volume=v0+(v-v0)*k;
+    if(k<1)fadeT=requestAnimationFrame(step);else au.volume=v;})(0);}
+function startAudio(){ if(started)return; started=true; if(muted)return;
+  const p=au.play(); if(p&&p.then)p.then(()=>rampTo(TARGET,2000)).catch(()=>{started=false}); }
+addEventListener('scroll',startAudio,{passive:true});
+addEventListener('touchstart',startAudio,{passive:true});
+addEventListener('pointerdown',startAudio,{passive:true});
+addEventListener('keydown',startAudio);
+snd.addEventListener('click',e=>{e.stopPropagation();muted=!muted;
+  sessionStorage.setItem('muted',muted?'1':'0');snd.classList.toggle('off',muted);
+  snd.setAttribute('aria-pressed',muted?'true':'false');
+  snd.setAttribute('aria-label',muted?'Unmute the music':'Mute the music');
+  if(muted){rampTo(0,400);setTimeout(()=>{if(muted)au.pause()},450)}
+  else{ if(!started||au.paused){started=true;au.play().then(()=>rampTo(TARGET,900)).catch(()=>{})} else rampTo(TARGET,600) }});
+let raf=0;
+addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{paint();raf=0})},{passive:true});
+addEventListener('resize',()=>{fit();},{passive:true});
+addEventListener('orientationchange',()=>setTimeout(fit,120));
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fit());
+fit();paint();
+</script>
+</body></html>
