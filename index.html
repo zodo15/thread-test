@@ -41,51 +41,63 @@
                0 10px 16px -7px rgba(60,46,30,.30)}
   #cover::after{content:'';position:absolute;left:0;right:0;top:calc(-1 * (var(--rollh) + 32px));height:32px;
     background:linear-gradient(to top,rgba(60,46,30,.22),rgba(60,46,30,0))}
-  /* stitched link: words and a thread underline, no plate, full-width 44px tap target */
-  #go{position:absolute;left:0;right:0;display:block;text-align:center;text-decoration:none;
-      font-family:"Archivo",system-ui,sans-serif;color:var(--soft);
-      letter-spacing:.30px;line-height:1;height:44px;
-      -webkit-tap-highlight-color:transparent;opacity:0}
-  #go span{display:inline-block;position:relative;padding-bottom:5px}
-  #go span::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;
-      background:repeating-linear-gradient(90deg,currentColor 0 3px,rgba(0,0,0,0) 3px 6px);opacity:.7}
+  /* the foot: type set on the cloth, thread rule under the link, 44px tap strip */
+  #foot{position:absolute;left:0;right:0;bottom:0;text-align:center;
+        font-family:"Archivo",system-ui,sans-serif;color:var(--soft);
+        font-size:calc(var(--s,0.66) * 19px);line-height:1;opacity:0}
+  #foot>div{display:block}
+  #foot .occ{font-size:.75em;letter-spacing:.32em;color:var(--ink);font-weight:500;margin-bottom:.78em;text-indent:.32em}
+  #foot .date{font-size:1.44em;letter-spacing:.075em;color:var(--ink);margin-bottom:.38em;text-indent:.075em}
+  #foot .venue{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:1.24em;
+        color:var(--ink);line-height:1.05;margin-bottom:.56em}
+  #foot .addr{font-size:.66em;letter-spacing:.004em;line-height:1.32;font-weight:300}
+  #foot .addr:nth-of-type(5){margin-bottom:.8em}
+  #foot .fam{font-size:.72em;margin-bottom:.66em}
+  #foot .dress{font-size:.63em;letter-spacing:.024em;text-indent:.024em}
+  #go{display:flex;align-items:center;justify-content:center;min-height:44px;
+      text-decoration:none;color:var(--soft);font-size:.63em;letter-spacing:.024em;
+      -webkit-tap-highlight-color:transparent}
+  #go span{position:relative;display:inline-block;padding-bottom:5px;text-indent:.024em}
+  #go span::after{content:'';position:absolute;left:-9px;right:-9px;bottom:0;height:1px;
+      background:currentColor;opacity:.8}
+  /* stitched mute: a small embroidered speaker in the corner, no pill, no plate */
+  #snd{position:absolute;top:0;right:0;width:44px;height:44px;display:flex;align-items:center;justify-content:center;
+       padding:0;border:0;background:none;color:var(--soft);opacity:0;cursor:pointer;
+       -webkit-tap-highlight-color:transparent;transition:opacity .6s ease .3s}
+  #snd svg{width:19px;height:19px;display:block}
+  #snd .slash{display:none}
+  #snd.off .wave{display:none}
+  #snd.off .slash{display:block}
   #spacer{height:100vh}
 </style>
 </head>
 <body>
 <div id="stage"><div id="sheet">
   <img id="art" src="cloth.jpg" alt="">
-  <svg id="overlay" viewBox="0 0 768 1279" role="img" aria-label="An embroidered invitation: twenty-five years">
-    <g id="type"></g>
-  </svg>
-  <a id="go" href="https://maps.app.goo.gl/d38Kr8CvKjEUu6Sf9" target="_blank" rel="noopener"><span>Get directions</span></a>
+  <button id="snd" aria-label="Mute the music" aria-pressed="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2.4 2">
+      <path d="M3.5 9.6h3.1L11.4 5.7v12.6L6.6 14.4H3.5z"/>
+      <path class="wave" d="M14.8 9.4a4 4 0 0 1 0 5.2M17.2 7.2a7.4 7.4 0 0 1 0 9.6"/>
+      <path class="slash" d="M15.2 9.6l5.2 4.8M20.4 9.6l-5.2 4.8"/>
+    </svg>
+  </button>
+  <div id="foot">
+    <div class="occ">TWENTY-FIFTH ANNIVERSARY</div>
+    <div class="date">THURSDAY 24 DECEMBER · 8:30 PM</div>
+    <div class="venue">Papillon Veg Dining</div>
+    <div class="addr">Kandivali Recreational Club</div>
+    <div class="addr">Shantilal Modi Road, Kandivali West, Mumbai 400067</div>
+    <div class="fam">Family only · about twenty-five of us</div>
+    <div class="dress">DRESS CODE · BLACK, WESTERN</div>
+    <a id="go" href="https://maps.app.goo.gl/d38Kr8CvKjEUu6Sf9" target="_blank" rel="noopener"><span>Get directions</span></a>
+  </div>
   <div id="cover"></div>
 </div></div>
 <div id="spacer"></div>
 <script>
 const AW=768, AH=1279, CX=457;
-const TY=0;
-const typeG=document.getElementById('type');
-function txt(x,y,str,size,o={}){
-  const t=document.createElementNS('http://www.w3.org/2000/svg','text');
-  t.setAttribute('x',x);t.setAttribute('y',y+TY);t.setAttribute('font-size',size);
-  t.setAttribute('text-anchor',o.anchor||'middle');
-  if(o.cls)t.setAttribute('class',o.cls);
-  if(o.fill)t.setAttribute('fill',o.fill);
-  if(o.ls)t.setAttribute('letter-spacing',o.ls);
-  if(o.weight)t.setAttribute('font-weight',o.weight);
-  t.textContent=str;typeG.appendChild(t);
-  return t;
-}
-txt(CX,1096,'TWENTY-FIFTH ANNIVERSARY',12.6,{cls:'sans',ls:'3.74',fill:'var(--soft)'});
-txt(CX,1119,'THURSDAY 24 DECEMBER · 8:30 PM',23.5,{cls:'sans',ls:'2.1',weight:'400',fill:'var(--ink)'});
-txt(CX,1141,'Papillon Veg Dining',20.5,{cls:'serif',fill:'var(--ink)'});
-txt(CX,1160,'Kandivali Recreational Club, Shantilal Modi Road, Kandivali West, Mumbai 400067',11.2,{cls:'sans',ls:'0.05',fill:'var(--soft)'});
-txt(CX,1179,'Family only · about twenty-five of us',13.2,{cls:'sans',fill:'var(--soft)'});
-txt(CX,1197,'DRESS CODE · BLACK, WESTERN',11.2,{cls:'sans',ls:'0.30',fill:'var(--soft)'});
-
 const clamp=(v,a,b)=>v<a?a:v>b?b:v;
-const art=document.getElementById('art'), overlay=document.getElementById('overlay'), cover=document.getElementById('cover'), go=document.getElementById('go');
+const art=document.getElementById('art'), sheetEl=document.getElementById('sheet'), cover=document.getElementById('cover'), foot=document.getElementById('foot');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ROLL=34, START=0.18;
 let R0=0;
@@ -94,23 +106,54 @@ function fit(){
   const s=Math.max(W/AW, H/AH);
   const w=AW*s, h=AH*s, left=W/2-CX*s, top=(H-h)/2;
   const box='position:absolute;left:'+left.toFixed(2)+'px;top:'+top.toFixed(2)+'px;width:'+w.toFixed(2)+'px;height:'+h.toFixed(2)+'px';
-  art.style.cssText=box; overlay.style.cssText=box;
+  art.style.cssText=box; sheetEl.style.setProperty('--s',s.toFixed(4));
   cover.style.setProperty('--bg',(1248*s).toFixed(1)+'px '+(1664*s).toFixed(1)+'px');
   R0=Math.round(H*START);
-  const fpx=11.2*s, B=1221*s;
-  go.style.fontSize=fpx.toFixed(2)+'px';
-  go.style.top=Math.min(B-0.8*fpx,H-44).toFixed(2)+'px';
+
   window.__geo={s:s,left:left,w:w,W:W,H:H};
 }
 function paint(){
   const vh=innerHeight;
-  go.style.opacity=1;
+  foot.style.opacity=1;
+  snd.style.opacity=.85;
   if(reduce){cover.style.transform='translate3d(0,'+(vh+ROLL)+'px,0)';return}
   const maxY=Math.max(1,document.documentElement.scrollHeight-vh);
   const p=clamp(scrollY/maxY,0,1);
   const R=R0+p*(vh-R0);
   cover.style.transform='translate3d(0,'+(R+ROLL).toFixed(1)+'px,0)';
 }
+
+/* music: starts on the first gesture, fades in, never restarts, mute persists for the visit */
+const au=new Audio('music.mp3'); au.loop=true; au.preload='auto'; au.volume=0;
+au.setAttribute('playsinline',''); au.setAttribute('aria-hidden','true'); document.body.appendChild(au); window.__au=au;
+const snd=document.getElementById('snd');
+let started=false, muted=(sessionStorage.getItem('muted')==='1'), fadeT=0;
+const TARGET=0.30;
+if(muted){snd.classList.add('off');snd.setAttribute('aria-pressed','true');snd.setAttribute('aria-label','Unmute the music')}
+function rampTo(v,ms){cancelAnimationFrame(fadeT);const v0=au.volume,t0=performance.now();
+  (function step(){const k=Math.min(1,(performance.now()-t0)/ms);au.volume=v0+(v-v0)*k;
+    if(k<1)fadeT=requestAnimationFrame(step);else au.volume=v;})(0);}
+function startAudio(){
+  if(started)return; started=true;
+  if(muted)return;
+  const p=au.play();
+  if(p&&p.then)p.then(()=>rampTo(TARGET,2000)).catch(()=>{started=false});
+}
+addEventListener('scroll',startAudio,{passive:true});
+addEventListener('touchstart',startAudio,{passive:true});
+addEventListener('pointerdown',startAudio,{passive:true});
+addEventListener('keydown',startAudio);
+snd.addEventListener('click',e=>{
+  e.stopPropagation();
+  muted=!muted;
+  sessionStorage.setItem('muted',muted?'1':'0');
+  snd.classList.toggle('off',muted);
+  snd.setAttribute('aria-pressed',muted?'true':'false');
+  snd.setAttribute('aria-label',muted?'Unmute the music':'Mute the music');
+  if(muted){rampTo(0,400);setTimeout(()=>{if(muted)au.pause()},450)}
+  else{ if(!started||au.paused){started=true;au.play().then(()=>rampTo(TARGET,900)).catch(()=>{})} else rampTo(TARGET,600) }
+});
+
 let raf=0;
 addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{paint();raf=0})},{passive:true});
 addEventListener('resize',()=>{fit();paint()},{passive:true});
