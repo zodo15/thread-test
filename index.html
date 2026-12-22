@@ -236,7 +236,7 @@ function paint(){
   if(rule){const r=ease(seg(ft,0.52,0.86));rule.style.transform='scaleX('+r.toFixed(3)+')';}
 }
 /* music */
-const au=new Audio('music.mp3'); au.loop=true; au.preload='auto'; au.volume=0;
+const au=new Audio('music.mp3'); au.loop=true; au.preload='none'; au.volume=0;
 au.setAttribute('playsinline',''); au.setAttribute('aria-hidden','true'); document.body.appendChild(au); window.__au=au;
 const snd=document.getElementById('snd');
 let started=false, muted=(sessionStorage.getItem('muted')==='1'), fadeT=0;
