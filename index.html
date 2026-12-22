@@ -29,7 +29,7 @@
   #foot>div{display:block}
   #foot .names{font-family:"Instrument Serif",Georgia,serif;font-size:calc(32px*var(--k));line-height:1.12;
         color:var(--ink);margin-bottom:calc(16px*var(--k));letter-spacing:.005em}
-  #foot .occ{font-family:"Instrument Serif",Georgia,serif;font-size:calc(14px*var(--k));letter-spacing:.24em;color:var(--mute);font-weight:400;text-indent:.24em;
+  #foot .occ{font-family:"Instrument Serif",Georgia,serif;font-size:calc(15px*var(--k));letter-spacing:.22em;color:#453B31;font-weight:400;text-indent:.22em;
         margin-bottom:calc(12px*var(--k))}
   #foot .date{font-size:calc(24px*var(--k));letter-spacing:-.01em;color:var(--ink);font-weight:500;
         font-stretch:88%;margin-bottom:calc(20px*var(--k));text-indent:-.01em;white-space:nowrap}
@@ -78,7 +78,7 @@
   #foot>div{display:block}
   #foot .names{font-family:"Instrument Serif",Georgia,serif;font-size:calc(32px*var(--k));line-height:1.12;
         color:var(--ink);margin-bottom:calc(16px*var(--k));letter-spacing:.005em}
-  #foot .occ{font-family:"Instrument Serif",Georgia,serif;font-size:calc(14px*var(--k));letter-spacing:.24em;color:var(--mute);font-weight:400;text-indent:.24em;
+  #foot .occ{font-family:"Instrument Serif",Georgia,serif;font-size:calc(15px*var(--k));letter-spacing:.22em;color:#453B31;font-weight:400;text-indent:.22em;
         margin-bottom:calc(12px*var(--k))}
   #foot .date{font-size:calc(24px*var(--k));letter-spacing:-.01em;color:var(--ink);font-weight:500;
         font-stretch:88%;margin-bottom:calc(20px*var(--k));text-indent:-.01em;white-space:nowrap}
@@ -132,16 +132,16 @@
         margin-top:calc(22px*var(--k))}
   #roll2{position:relative;height:34px;margin-top:22px;border-radius:0 0 7px 7px;
     background:
-      linear-gradient(90deg,rgba(56,40,24,.30) 0%,rgba(56,40,24,0) 7%,rgba(56,40,24,0) 93%,rgba(56,40,24,.30) 100%),
-      linear-gradient(0deg,rgba(255,255,255,.95) 0px,rgba(255,255,255,.35) 2px,rgba(255,255,255,0) 7px),
-      repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 1px,rgba(120,100,74,.07) 1px 2px,rgba(0,0,0,0) 2px 3px),
-      linear-gradient(0deg,#FFFCF3 0%,#F8F0DF 8%,#EEE1C9 22%,#E1D2B6 38%,#D2C0A0 54%,#C0AC8B 70%,#AC9678 84%,#97816A 94%,#8C7760 100%);
+      linear-gradient(90deg,rgba(70,66,56,.26) 0%,rgba(70,66,56,0) 7%,rgba(70,66,56,0) 93%,rgba(70,66,56,.26) 100%),
+      linear-gradient(0deg,rgba(255,253,247,.90) 0px,rgba(255,253,247,.30) 2px,rgba(255,253,247,0) 7px),
+      repeating-linear-gradient(90deg,rgba(255,255,255,.14) 0 1px,rgba(120,114,100,.06) 1px 2px,rgba(0,0,0,0) 2px 3px),
+      linear-gradient(0deg,#F8F4EA 0%,#EFE9DB 8%,#E4DCCC 22%,#D6CCB8 38%,#C5BAA4 54%,#B2A692 70%,#9E9280 84%,#8B806E 94%,#807563 100%);
     box-shadow:
-      inset 0 -1px 0 rgba(255,255,255,.95),
-      inset 0 4px 6px -3px rgba(66,48,28,.50),
-      0 -2px 0 rgba(255,255,255,.45),
-      0 -16px 20px -10px rgba(52,36,20,.55),
-      0 -6px 10px -4px rgba(52,36,20,.30);
+      inset 0 -1px 0 rgba(255,255,255,.90),
+      inset 0 4px 6px -3px rgba(64,58,46,.46),
+      0 -2px 0 rgba(255,255,255,.40),
+      0 -16px 20px -10px rgba(52,46,34,.50),
+      0 -6px 10px -4px rgba(52,46,34,.28);
     opacity:0;transform:translate3d(0,26px,0);will-change:transform,opacity}
   #spacer{height:100vh}
 </style>
@@ -222,7 +222,7 @@ function paint(){
   const p=clamp(scrollY/D,0,1);
   const c=ease(seg(p,0,0.40));
   cover.style.transform='translate3d(0,'+(foldStart+c*(foldEnd-foldStart)).toFixed(1)+'px,0)';
-  const panp=ease(seg(p,0.30,0.86));
+  const panp=ease(seg(p,0.24,0.80));
   card.style.transform='translate3d(0,'+(-panp*pan).toFixed(1)+'px,0)';
   const sp=seg(p,0.34,0.78);
   if(sp>0&&sp<1){
@@ -230,7 +230,7 @@ function paint(){
     sweep.style.transform='translate3d('+(sp*260).toFixed(1)+'%,0,0)';
   } else { sweep.style.opacity='0'; }
   for(let i=0;i<lines.length;i++){
-    const t=ease(seg(p,0.42+i*0.055,0.42+i*0.055+0.13));
+    const t=ease(seg(p,0.34+i*0.05,0.34+i*0.05+0.12));
     lines[i].style.opacity=t.toFixed(3);
     lines[i].style.transform='translate3d(0,'+((1-t)*12).toFixed(2)+'px,0)';
   }
