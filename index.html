@@ -252,27 +252,46 @@ function paint(){
   if(rule){const r=ease(seg(ft,0.52,0.86));rule.style.transform='scaleX('+r.toFixed(3)+')';}
 }
 /* music */
-const au=new Audio('music.mp3'); au.loop=true; au.preload='none'; au.volume=0;
+const au=new Audio('music.mp3'); au.loop=true; au.preload='auto'; au.volume=0;
 au.setAttribute('playsinline',''); au.setAttribute('aria-hidden','true'); document.body.appendChild(au); window.__au=au;
 const snd=document.getElementById('snd');
-let started=false, muted=(sessionStorage.getItem('muted')==='1'), fadeT=0;
 const TARGET=0.30;
-if(muted){snd.classList.add('off');snd.setAttribute('aria-pressed','true');snd.setAttribute('aria-label','Unmute the music')}
+let started=false, muted=(sessionStorage.getItem('muted')==='1'), fadeT=0;
 function rampTo(v,ms){cancelAnimationFrame(fadeT);const v0=au.volume,t0=performance.now();
+  if(!(ms>0)){au.volume=v;return;}
   (function step(){const k=Math.min(1,(performance.now()-t0)/ms);au.volume=v0+(v-v0)*k;
     if(k<1)fadeT=requestAnimationFrame(step);else au.volume=v;})(0);}
-function startAudio(){ if(started)return; started=true; if(muted)return;
-  const p=au.play(); if(p&&p.then)p.then(()=>rampTo(TARGET,2000)).catch(()=>{started=false}); }
-addEventListener('scroll',startAudio,{passive:true});
-addEventListener('touchstart',startAudio,{passive:true});
-addEventListener('pointerdown',startAudio,{passive:true});
-addEventListener('keydown',startAudio);
-snd.addEventListener('click',e=>{e.stopPropagation();muted=!muted;
-  sessionStorage.setItem('muted',muted?'1':'0');snd.classList.toggle('off',muted);
+function paintSnd(){
+  const audible=!au.paused&&!muted;
+  snd.classList.toggle('off',!audible);
   snd.setAttribute('aria-pressed',muted?'true':'false');
-  snd.setAttribute('aria-label',muted?'Unmute the music':'Mute the music');
-  if(muted){rampTo(0,400);setTimeout(()=>{if(muted)au.pause()},450)}
-  else{ if(!started||au.paused){started=true;au.play().then(()=>rampTo(TARGET,900)).catch(()=>{})} else rampTo(TARGET,600) }});
+  snd.setAttribute('aria-label',muted?'Unmute the music':(au.paused?'Play the music':'Mute the music'));
+}
+au.addEventListener('play',paintSnd); au.addEventListener('pause',paintSnd);
+function ensurePlay(fade){ if(muted)return; const p=au.play();
+  if(p&&p.then)p.then(()=>{started=true;rampTo(TARGET,fade||1200);paintSnd();}).catch(()=>{});
+  else {started=true;rampTo(TARGET,fade||1200);paintSnd();} }
+/* unlock on the first real gesture anywhere on the page; stays armed while the browser still refuses */
+const GESTURES=['pointerdown','touchstart','click','keydown'];
+function disarm(){GESTURES.forEach(t=>removeEventListener(t,unlock,true));removeEventListener('scroll',unlock,true);}
+function unlock(e){
+  const t=e&&e.target;
+  if(t&&t.closest&&t.closest('#snd'))return;
+  if(muted)return;
+  if(!au.paused){disarm();return;}
+  const p=au.play();
+  if(!p||!p.then){started=true;rampTo(TARGET,1200);disarm();paintSnd();return;}
+  p.then(()=>{started=true;rampTo(TARGET,1200);disarm();paintSnd();}).catch(()=>{});
+}
+GESTURES.forEach(t=>addEventListener(t,unlock,true));
+addEventListener('scroll',unlock,{passive:true,capture:true});
+snd.addEventListener('click',e=>{e.stopPropagation();
+  if(muted){ muted=false; sessionStorage.setItem('muted','0'); ensurePlay(900); }
+  else if(au.paused){ ensurePlay(900); }
+  else { muted=true; sessionStorage.setItem('muted','1'); rampTo(0,400); setTimeout(()=>{if(muted)au.pause()},450); }
+  paintSnd();
+});
+paintSnd();
 let raf=0;
 addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{paint();raf=0})},{passive:true});
 addEventListener('resize',()=>{fit();},{passive:true});
