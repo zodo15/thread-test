@@ -132,6 +132,21 @@
     transition:opacity .40s cubic-bezier(.33,0,.2,1),transform .40s cubic-bezier(.33,0,.2,1)}
   #lifafa.open{opacity:0;transform:scale(1.035);pointer-events:none}
   #lifafa.gone{display:none}
+  #lifafa .sealwrap{position:absolute;pointer-events:none;will-change:transform;
+    animation:sealbreathe 3.2s cubic-bezier(.45,0,.35,1) infinite}
+  #lifafa .sealimg{display:block;width:100%;height:100%;will-change:filter;
+    animation:sealshadow 3.2s cubic-bezier(.45,0,.35,1) infinite}
+  @keyframes sealbreathe{
+    0%,9%{transform:translateY(0)}
+    42%,58%{transform:translateY(var(--press,1.3px))}
+    91%,100%{transform:translateY(0)}}
+  @keyframes sealshadow{
+    0%,9%{filter:drop-shadow(0 3px 3px rgba(56,32,20,.24))}
+    42%,58%{filter:drop-shadow(0 1px 1.2px rgba(56,32,20,.50))}
+    91%,100%{filter:drop-shadow(0 3px 3px rgba(56,32,20,.24))}}
+  @media (prefers-reduced-motion: reduce){
+    #lifafa .sealwrap,#lifafa .sealimg{animation:none}
+    #lifafa .sealimg{filter:drop-shadow(0 3px 3px rgba(56,32,20,.24))}}
   #lifafa .txt{position:absolute;left:0;right:0;top:64.1%;text-align:center;pointer-events:none}
   #lifafa .nm{font-family:"Sacramento","Segoe Script",cursive;font-weight:400;
     font-size:min(calc(30px*var(--k)),7.9vw);line-height:1.06;color:#633C29;letter-spacing:.008em;
@@ -144,6 +159,7 @@
 </head>
 <body>
 <div id="lifafa" role="button" tabindex="0" aria-label="Open the invitation">
+  <div class="sealwrap"><img class="sealimg" src="seal-72aed118.webp" alt=""></div>
   <div class="txt">
     <div class="nm">Mamta &amp; Lokesh Parekh</div>
     <div class="dt">24 December</div>
@@ -346,6 +362,20 @@ paintSnd();
 
 /* lifafa */
 const lifafa=document.getElementById('lifafa');
+/* the seal overlay has to sit exactly on the seal baked into the scene */
+const sealwrap=lifafa?lifafa.querySelector('.sealwrap'):null;
+const SCENE_W=1170, SCENE_H=2532, SEAL_CX=555.9, SEAL_CY=1214.3, SEAL_W=236.3;
+function placeSeal(){
+  if(!sealwrap||!lifafa)return;
+  const W=lifafa.clientWidth||innerWidth, H=lifafa.clientHeight||innerHeight;
+  const s=Math.max(W/SCENE_W, H/SCENE_H);
+  const ox=(W-SCENE_W*s)/2, oy=(H-SCENE_H*s)/2, w=SEAL_W*s;
+  sealwrap.style.width=w+'px'; sealwrap.style.height=w+'px';
+  sealwrap.style.left=(ox+SEAL_CX*s-w/2)+'px';
+  sealwrap.style.top=(oy+SEAL_CY*s-w/2)+'px';
+  sealwrap.style.setProperty('--press',(6*s).toFixed(2)+'px');
+}
+placeSeal();
 if(lifafa){
   document.documentElement.classList.add('locked');
   if('scrollRestoration' in history) history.scrollRestoration='manual';
@@ -367,8 +397,8 @@ document.addEventListener('visibilitychange',()=>{
 });
 let raf=0;
 addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{paint();raf=0})},{passive:true});
-addEventListener('resize',()=>{fit();},{passive:true});
-addEventListener('orientationchange',()=>setTimeout(fit,120));
+addEventListener('resize',()=>{fit();placeSeal();},{passive:true});
+addEventListener('orientationchange',()=>setTimeout(()=>{fit();placeSeal();},120));
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fit());
 if(!(art.complete&&art.naturalWidth))art.addEventListener('load',fit,{once:true});
 fit();paint();
