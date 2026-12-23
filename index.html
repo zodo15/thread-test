@@ -397,9 +397,68 @@ document.addEventListener('visibilitychange',()=>{
 });
 let raf=0;
 addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{paint();raf=0})},{passive:true});
+
+/* soft snap: a flick lands on a part instead of drifting past it */
+const snapStops=[]; let snapBusy=false, snapTimer=0, snapToken=0;
+function maxScrollY(){ return Math.max(0, document.documentElement.scrollHeight - innerHeight); }
+function buildStops(){
+  snapStops.length=0;
+  const maxY=maxScrollY();
+  const add=v=>{
+    v=Math.max(0, Math.min(maxY, v));
+    if(snapStops.every(s=>Math.abs(s-v)>40)) snapStops.push(v);
+  };
+  add(0);                                            /* the portrait, the names and the cue */
+  beatsEl.querySelectorAll('.beat').forEach(b=>{
+    add(panStart + b.offsetTop - (V - b.offsetHeight)/2);   /* each beat centred */
+  });
+  add(panStart + foot.offsetTop);                     /* top of the details card */
+  add(panStart + foot.offsetTop + foot.offsetHeight - V);   /* the whole card in view */
+  snapStops.sort((a,b)=>a-b);
+}
+function glideTo(to){
+  const from=scrollY, d=to-from;
+  if(Math.abs(d)<2) return;
+  const dur=Math.max(260, Math.min(620, 200 + Math.abs(d)*0.42));
+  const t0=performance.now(), tok=++snapToken;
+  snapBusy=true;
+  (function step(){
+    if(tok!==snapToken){ snapBusy=false; return; }
+    const k=Math.min(1,(performance.now()-t0)/dur);
+    const e=1-Math.pow(1-k,3);
+    scrollTo(0, from+d*e);
+    if(k<1) requestAnimationFrame(step);
+    else { snapBusy=false; restY=to; paint(); }
+  })();
+}
+let lastY=0, dir=1, restY=0;
+addEventListener('scroll',()=>{ const y=scrollY; if(Math.abs(y-lastY)>2){ dir=(y>lastY)?1:-1; lastY=y; } },{passive:true});
+function settle(){
+  if(reduce||snapBusy||!snapStops.length) return;
+  const y=scrollY;
+  if(Math.abs(y-restY)<40) return;          /* a tap or a jitter, not a scroll */
+  /* carry the move home in the direction they were going; never reverse them */
+  let cand=null;
+  if(dir>0){ for(const s of snapStops){ if(s>=y-1){ cand=s; break; } } }
+  else { for(let i=snapStops.length-1;i>=0;i--){ if(snapStops[i]<=y+1){ cand=snapStops[i]; break; } } }
+  let best=snapStops[0], bd=Math.abs(best-y);
+  for(const s of snapStops){ const d=Math.abs(s-y); if(d<bd){ bd=d; best=s; } }
+  const dist=cand===null?Infinity:Math.abs(cand-y);
+  const lim=Math.max(V*0.62, Math.min(V*0.95, bd*2.4));
+  if(cand!==null && dist>3 && dist<lim) glideTo(cand);
+  else if(bd>3 && bd<V*0.4) glideTo(best);
+  restY=scrollY;
+}
+function onScrollSettled(){
+  clearTimeout(snapTimer);
+  snapTimer=setTimeout(()=>{ if(!snapBusy){ buildStops(); settle(); } }, 140);
+}
+addEventListener('scroll', onScrollSettled, {passive:true});
+if('onscrollend' in window) addEventListener('scrollend',()=>{ clearTimeout(snapTimer); if(!snapBusy) settle(); }, {passive:true});
+['touchstart','wheel','keydown','pointerdown'].forEach(t=>addEventListener(t,()=>{ snapToken++; snapBusy=false; clearTimeout(snapTimer); }, {passive:true}));
 addEventListener('resize',()=>{fit();placeSeal();},{passive:true});
 addEventListener('orientationchange',()=>setTimeout(()=>{fit();placeSeal();},120));
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fit());
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fit();buildStops();});
 if(!(art.complete&&art.naturalWidth))art.addEventListener('load',fit,{once:true});
 fit();paint();
 </script>
