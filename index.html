@@ -284,13 +284,20 @@ function paint(){
 /* music */
 const au=new Audio('music.mp3'); au.loop=true; au.preload='auto'; au.volume=0;
 au.setAttribute('playsinline',''); au.setAttribute('aria-hidden','true'); document.body.appendChild(au); window.__au=au;
+try{au.load();}catch(e){}
 const snd=document.getElementById('snd');
-const TARGET=0.30;
-let started=false, muted=(sessionStorage.getItem('muted')==='1'), fadeT=0;
-function rampTo(v,ms){cancelAnimationFrame(fadeT);const v0=au.volume,t0=performance.now();
+const TARGET=0.30, STARTVOL=0.12;
+let started=false, fadeT=0, fadeT2=0, muted=false;
+try{ muted=(sessionStorage.getItem('muted')==='1'); }catch(e){ muted=false; }
+function rememberMuted(v){ try{ sessionStorage.setItem('muted',v?'1':'0'); }catch(e){} }
+function rampTo(v,ms){
+  cancelAnimationFrame(fadeT); clearTimeout(fadeT2);
+  const v0=au.volume,t0=performance.now();
   if(!(ms>0)){au.volume=v;return;}
   (function step(){const k=Math.min(1,(performance.now()-t0)/ms);au.volume=v0+(v-v0)*k;
-    if(k<1)fadeT=requestAnimationFrame(step);else au.volume=v;})(0);}
+    if(k<1)fadeT=requestAnimationFrame(step);else au.volume=v;})(0);
+  fadeT2=setTimeout(()=>{au.volume=v;},ms+300);
+}
 function paintSnd(){
   const audible=!au.paused&&!muted;
   snd.classList.toggle('off',!audible);
@@ -298,27 +305,41 @@ function paintSnd(){
   snd.setAttribute('aria-label',muted?'Unmute the music':(au.paused?'Play the music':'Mute the music'));
 }
 au.addEventListener('play',paintSnd); au.addEventListener('pause',paintSnd);
-function ensurePlay(fade){ if(muted)return; const p=au.play();
-  if(p&&p.then)p.then(()=>{started=true;rampTo(TARGET,fade||1200);paintSnd();}).catch(()=>{});
-  else {started=true;rampTo(TARGET,fade||1200);paintSnd();} }
+au.addEventListener('playing',()=>{paintSnd(); if(au.volume<TARGET*0.6) rampTo(TARGET,700);});
+/* called straight out of the tap handler: play() runs before anything else, inside the gesture */
+function startSong(){
+  try{
+    if(muted){ muted=false; rememberMuted(false); }
+    if(!au.paused && au.currentTime>0){ if(au.volume<TARGET*0.9) rampTo(TARGET,900); paintSnd(); return; }
+    if(au.volume<STARTVOL) au.volume=STARTVOL;
+    const p=au.play();
+    if(p&&p.then){ p.then(()=>{started=true;rampTo(TARGET,1200);paintSnd();}).catch(()=>{paintSnd();}); }
+    else { started=true; rampTo(TARGET,1200); paintSnd(); }
+  }catch(e){ paintSnd(); }
+}
+function ensurePlay(fade){ startSong(); }
 /* unlock on the first real gesture anywhere on the page; stays armed while the browser still refuses */
-const GESTURES=['pointerdown','touchstart','click','keydown'];
+const GESTURES=['click','keydown'];
 function disarm(){GESTURES.forEach(t=>removeEventListener(t,unlock,true));removeEventListener('scroll',unlock,true);}
 function unlock(e){
   const t=e&&e.target;
   if(t&&t.closest&&t.closest('#snd'))return;
+  if(t&&t.closest&&t.closest('#lifafa'))return;
   if(muted)return;
   if(!au.paused){disarm();return;}
-  const p=au.play();
-  if(!p||!p.then){started=true;rampTo(TARGET,1200);disarm();paintSnd();return;}
-  p.then(()=>{started=true;rampTo(TARGET,1200);disarm();paintSnd();}).catch(()=>{});
+  try{
+    if(au.volume<STARTVOL) au.volume=STARTVOL;
+    const p=au.play();
+    if(!p||!p.then){started=true;rampTo(TARGET,1200);disarm();paintSnd();return;}
+    p.then(()=>{started=true;rampTo(TARGET,1200);disarm();paintSnd();}).catch(()=>{});
+  }catch(err){}
 }
 GESTURES.forEach(t=>addEventListener(t,unlock,true));
 addEventListener('scroll',unlock,{passive:true,capture:true});
 snd.addEventListener('click',e=>{e.stopPropagation();
-  if(muted){ muted=false; sessionStorage.setItem('muted','0'); ensurePlay(900); }
-  else if(au.paused){ ensurePlay(900); }
-  else { muted=true; sessionStorage.setItem('muted','1'); rampTo(0,400); setTimeout(()=>{if(muted)au.pause()},450); }
+  if(muted){ muted=false; rememberMuted(false); startSong(); }
+  else if(au.paused){ startSong(); }
+  else { muted=true; rememberMuted(true); rampTo(0,400); setTimeout(()=>{if(muted)au.pause()},450); }
   paintSnd();
 });
 paintSnd();
@@ -331,8 +352,8 @@ if(lifafa){
 }
 function openLifafa(){
   if(!lifafa||lifafa.classList.contains('open'))return;
+  startSong();
   lifafa.classList.add('open');
-  ensurePlay(1400);
   setTimeout(()=>lifafa.classList.add('gone'),430);
   setTimeout(()=>{lifafa.style.display='none';document.documentElement.classList.remove('locked');scrollTo(0,0);},640);
 }
@@ -340,6 +361,10 @@ if(lifafa){
   lifafa.addEventListener('click',e=>{e.stopPropagation();openLifafa();});
   lifafa.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLifafa();}});
 }
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden||muted)return;
+  if(started&&au.paused){ try{ const p=au.play(); if(p&&p.catch)p.catch(()=>{}); }catch(e){} }
+});
 let raf=0;
 addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{paint();raf=0})},{passive:true});
 addEventListener('resize',()=>{fit();},{passive:true});
